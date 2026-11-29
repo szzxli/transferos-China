@@ -1094,6 +1094,19 @@ function applySharedPlan(plan, message) {
   track = PlanShare.trackFromPlan(plan, Date.now());
   window.track = track;
   togSet("track", track);
+  /* 同步选课保存列表与时间线数据来源，避免两处口径不一致 */
+  var sharedCourses = [];
+  plan.terms.forEach(function (t) { t.courses.forEach(function (c) { sharedCourses.push(c); }); });
+  var savedPlans = togGet("plans", []);
+  savedPlans.unshift({
+    school: (savedPlans[0] && savedPlans[0].school) || "deanza",
+    uc: plan.uc, major: plan.major,
+    done: sharedCourses.length, total: sharedCourses.length,
+    courses: sharedCourses, ts: Date.now()
+  });
+  togSet("plans", savedPlans.slice(0, 20));
+  if (typeof renderSaved === "function") renderSaved();
+  if (typeof useSavedPlan === "function") useSavedPlan();
   render();
   shareNotice('<div class="card"><div class="alert">✅ ' + esc(message) + '<br>链接只包含目标 UC、专业、转学节奏和每季课程，不包含 GPA。规划是自我记录的辅助工具，正式要求以 UC / ASSIST 官网为准。</div></div>');
   clearShareHash();
