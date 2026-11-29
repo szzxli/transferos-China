@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#132625">
 <!-- GoatCounter page-view counter (cookie-free, no personal data). ?nocount=1 turns counting off in this browser. -->
-<script>(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}if(skip||l.hostname!=='zhuanuc.com')return;w.goatcounter={path:function(p){var allowed=["xhs","zhihu","wechat","baidu","bilibili","douyin","seo","seo-timeline"];var ref=null;try{ref=new URLSearchParams(q).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/zhuanuc"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+<script>(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}if(skip||l.hostname!=='zhuanuc.com')return;w.goatcounter={path:function(p){var allowed=["xhs","zhihu","wechat","baidu","bilibili","douyin","seo","seo-timeline","seo-plan-share"];var ref=null;try{ref=new URLSearchParams(q).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/zhuanuc"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -310,6 +310,7 @@
 
 
   <div id="emptySlot"></div>
+  <div id="shareSlot"></div>
 
   <div class="card" id="sumCard" hidden>
     <div class="section-title">📊 总览 <span class="hint" id="planName"></span></div>
@@ -325,7 +326,9 @@
     <div class="hint" id="tagDetail"></div>
     <p class="hint" id="tagFine">各校 TAG（保录计划）的成绩线和排除专业每年会变，以官网为准。矩阵标注 Accurate as of June 9, 2026。<a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/uc-transfer-programs/transfer-admission-guarantee-tag.html" target="_blank" rel="noopener">UC 官网 TAG 说明</a> · <a href="https://admission.universityofcalifornia.edu/_assets/files/transfer-requirements/updated_202728-tag-matrix_ada.pdf" target="_blank" rel="noopener">2027-28 TAG 矩阵（PDF）</a> · <a href="https://admissions.uci.edu/apply/transfer-students/guaranteed-admissions.php" target="_blank" rel="noopener">UCI 官网 TAG 页</a></p>
     <div id="missedSlot"></div>
-    <div class="btn-row"><button class="btn" id="sumGenBtn" type="button">📋 生成学期小结（可转发给家人）</button></div>
+    <div class="btn-row"><button class="btn" id="sumGenBtn" type="button">📋 生成学期小结（可转发给家人）</button><button class="btn ghost" id="sharePlanBtn" type="button">🔗 复制规划链接</button></div>
+    <div class="hint">规划链接只包含目标 UC、专业、转学节奏和每季课程，不包含 GPA。规划是自我记录的辅助工具，正式要求以 UC / ASSIST 官网为准。</div>
+    <div id="shareOutSlot"></div>
     <div id="sumOutSlot"></div>
   </div>
 
@@ -984,6 +987,7 @@ document.getElementById("aiBtn").addEventListener("click", function () {
 
 </script>
 <script src="js/tag-line.js?v=1"></script>
+<script src="js/plan-share.js?v=1"></script>
 <script>
 
 "use strict";
@@ -1035,6 +1039,103 @@ function renderSum() {
     major: track.meta ? track.meta.major : "", uc: track.meta ? track.meta.uc : "",
     tagSummary: tag.summary };
 }
+
+
+function shareNotice(html) {
+  var slot = document.getElementById("shareSlot");
+  if (slot) slot.innerHTML = html || "";
+}
+function clearShareHash() {
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+}
+function firePlanLinkCopy() {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: "plan-link-copy", event: true, title: "plan-link-copy" });
+    }
+  } catch (e) {}
+}
+function copyPlanText(text) {
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallback(); });
+  }
+  return Promise.resolve(fallback());
+}
+function showShareUrl(url, ok) {
+  var slot = document.getElementById("shareOutSlot");
+  if (!slot) return;
+  slot.innerHTML = '<div class="field" style="margin-top:10px"><label>规划链接</label>'
+    + '<input type="text" readonly id="shareUrlText"></div>'
+    + '<div class="hint">' + (ok ? "规划链接已复制。链接不包含 GPA。" : "自动复制失败，请长按或全选上面的链接手动复制。") + '</div>';
+  var input = document.getElementById("shareUrlText");
+  input.value = url; input.focus(); input.select();
+}
+function copySharePlan() {
+  if (!window.PlanShare) return;
+  var plan = PlanShare.planFromTrack(track);
+  if (!plan) return;
+  var url = PlanShare.buildShareUrl(location.href, plan);
+  if (!url) return;
+  copyPlanText(url).then(function (ok) {
+    if (ok) firePlanLinkCopy();
+    showShareUrl(url, ok);
+  });
+}
+function applySharedPlan(plan, message) {
+  track = PlanShare.trackFromPlan(plan, Date.now());
+  window.track = track;
+  togSet("track", track);
+  render();
+  shareNotice('<div class="card"><div class="alert">✅ ' + esc(message) + '<br>链接只包含目标 UC、专业、转学节奏和每季课程，不包含 GPA。规划是自我记录的辅助工具，正式要求以 UC / ASSIST 官网为准。</div></div>');
+  clearShareHash();
+  if (typeof openPlanningStep === "function") openPlanningStep("coach");
+}
+function handleSharedPlan() {
+  if (!window.PlanShare || (location.hash || "").indexOf("#plan=") !== 0) return;
+  var shared = PlanShare.parseShareUrl(location.href);
+  var existing = PlanShare.planFromTrack(track);
+  var action = PlanShare.decideShareAction(existing, shared);
+  if (action === "invalid") {
+    shareNotice('<div class="card"><div class="alert">⚠️ 这个分享链接无法读取，已保留本机规划。</div></div>');
+    clearShareHash();
+    return;
+  }
+  if (action === "apply") { applySharedPlan(shared, "已打开分享的规划。"); return; }
+  if (action === "same") {
+    shareNotice('<div class="card"><div class="alert">✅ 链接里的规划和本机规划相同，已保留本机规划。</div></div>');
+    clearShareHash();
+    if (typeof openPlanningStep === "function") openPlanningStep("coach");
+    return;
+  }
+  var slot = document.getElementById("shareSlot");
+  if (!slot) return;
+  slot.innerHTML = '<div class="card"><div class="section-title">🔗 打开分享的规划？</div>'
+    + '<p class="hint">链接里的规划：' + esc(shared.uc) + ' · ' + esc(shared.major) + ' · ' + (shared.pace === "1yr" ? "1 年转学" : "2 年转学") + '</p>'
+    + '<p><b>用链接里的规划替换本机规划？</b></p>'
+    + '<p class="hint">保留本机规划则不会改动现在保存的规划。规划是自我记录的辅助工具，正式要求以 UC / ASSIST 官网为准。</p>'
+    + '<div class="btn-row"><button class="btn" id="shareReplaceBtn" type="button">替换本机规划</button>'
+    + '<button class="btn ghost" id="shareKeepBtn" type="button">保留本机规划</button></div></div>';
+  document.getElementById("shareReplaceBtn").addEventListener("click", function () {
+    applySharedPlan(shared, "已用链接里的规划替换本机规划。");
+  });
+  document.getElementById("shareKeepBtn").addEventListener("click", function () {
+    shareNotice('<div class="card"><div class="alert">✅ 已保留本机规划。</div></div>');
+    clearShareHash();
+    render();
+    if (typeof openPlanningStep === "function") openPlanningStep("coach");
+  });
+  if (typeof openPlanningStep === "function") openPlanningStep("coach");
+}
+window.handleSharedPlan = handleSharedPlan;
 
 function genSummary() {
   var c = window.__coachSum;
@@ -1110,6 +1211,8 @@ function render() {
   renderSum();
   var gb = document.getElementById("sumGenBtn");
   if (gb) gb.onclick = genSummary;
+  var sb = document.getElementById("sharePlanBtn");
+  if (sb) sb.onclick = copySharePlan;
 }
 
 render();
@@ -1121,6 +1224,7 @@ render();
     h.addEventListener("click", function(){ stepToggle(h.dataset.page, h.dataset.step); });
   });
   stepInit("planning", ['plan', 'track', 'cost', 'transcript', 'coach']);
+  if (typeof handleSharedPlan === "function") handleSharedPlan();
   window.openPlanningStep = function (id) {
     var order = ['plan', 'track', 'cost', 'transcript', 'coach'];
     if (order.indexOf(id) < 0) return;
@@ -1134,6 +1238,10 @@ render();
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   window.addEventListener("hashchange", function () {
+    if ((location.hash || "").indexOf("#plan=") === 0) {
+      if (typeof handleSharedPlan === "function") handleSharedPlan();
+      return;
+    }
     var hash = (location.hash || "").replace("#", "").replace(/^sec-/, "");
     if (hash) openPlanningStep(hash);
   });
