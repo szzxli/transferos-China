@@ -1,0 +1,79 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//zhuanuc//UC Transfer Dates//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:UC 转学重要日期（2027 年秋季）
+X-WR-CALNAME:UC 转学重要日期（2027 年秋季）
+BEGIN:VEVENT
+UID:uc-app-deadline-20261130@zhuanuc.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:UC 申请提交截止（2027 年秋季）
+DESCRIPTION:2027 年秋季转学申请须在 2026 年 11 月 30 日前提
+ 交。来源：https://admission.universityofcalifornia.edu/how-to-apply/
+ applying-as-a-transfer/dates-and-deadlines.html
+URL:https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a
+ -transfer/dates-and-deadlines.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:UC 申请提交截止还有 3 天
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:uc-tau-opens-20261215@zhuanuc.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:TAU 开放（2027 年秋季）
+DESCRIPTION:Transfer Academic Update（TAU）于 2026 年 12 月 15 日开
+ 放，用来报秋季最终成绩和在读、计划中的课程。来源
+ ：https://admission.universityofcalifornia.edu/how-to-apply/applying-as-
+ a-transfer/after-you-apply/transfer-academic-update.html
+URL:https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a
+ -transfer/after-you-apply/transfer-academic-update.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:TAU 开放还有 3 天
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:uc-tau-priority-20270131@zhuanuc.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:TAU 优先截止（2027 年秋季）
+DESCRIPTION:2027 年秋季 TAU 优先截止为 2027 年 1 月 31 日。优
+ 先截止前交齐完整 TAU，校区审申请时才有最新学业记录
+ 。来源：https://admission.universityofcalifornia.edu/how-to-apply/app
+ lying-as-a-transfer/after-you-apply/transfer-academic-update.html
+URL:https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a
+ -transfer/after-you-apply/transfer-academic-update.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:TAU 优先截止还有 3 天
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:uc-sir-20270601@zhuanuc.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:SIR 提交截止（2027 年秋季转学生）
+DESCRIPTION:2027 年秋季录取的转学生须在 2027 年 6 月 1 日前
+ 提交 SIR（确认入学）。只能接受一所校区。来源：https:
+ //admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfe
+ r/dates-and-deadlines.html
+URL:https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a
+ -transfer/dates-and-deadlines.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:SIR 提交截止还有 3 天
+END:VALARM
+END:VEVENT
+END:VCALENDAR
