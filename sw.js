@@ -1,5 +1,5 @@
 /* TransferOS-China service worker — offline-first precache */
-const CACHE = "tog-v58";
+const CACHE = "tog-v59";
 const ASSETS = [
   "./",
   "./index.html", "./cc-vs-direct/", "./cc-vs-direct/index.html",
@@ -21,6 +21,7 @@ const ASSETS = [
   "./data/i18n/en.js",
   "./data/i18n/zh-TW.js",
   "./js/i18n.js",
+  "./js/plan-share.js",
   "./manifest.json",
   "./data/deanza-uc_berkeley-p1.json",
   "./data/deanza-uc_berkeley-p2.json",
