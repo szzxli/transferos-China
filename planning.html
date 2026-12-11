@@ -30,7 +30,7 @@
 <div class="page">
 <div id="evalBanner"></div>
 <section class="step" id="step-plan">
-  <button type="button" class="step-head" data-step="plan" data-page="planning">
+  <button type="button" class="step-head" id="plan" data-step="plan" data-page="planning">
     <span class="step-num">1</span><span class="step-title">选课</span><span class="step-check" id="check-plan"></span><span class="step-arrow">▾</span>
   </button>
   <div class="step-body" id="body-plan" hidden>
@@ -79,7 +79,7 @@
   </div>
 </section>
 <section class="step" id="step-track">
-  <button type="button" class="step-head" data-step="track" data-page="planning">
+  <button type="button" class="step-head" id="track" data-step="track" data-page="planning">
     <span class="step-num">2</span><span class="step-title">时间线</span><span class="step-check" id="check-track"></span><span class="step-arrow">▾</span>
   </button>
   <div class="step-body" id="body-track" hidden>
@@ -309,7 +309,7 @@
   </div>
 </section>
 <section class="step" id="step-coach">
-  <button type="button" class="step-head" data-step="coach" data-page="planning">
+  <button type="button" class="step-head" id="coach" data-step="coach" data-page="planning">
     <span class="step-num">5</span><span class="step-title">学期陪伴（自助版）</span><span class="step-check" id="check-coach"></span><span class="step-arrow">▾</span>
   </button>
   <div class="step-body" id="body-coach" hidden>
@@ -1244,7 +1244,7 @@ render();
   });
   stepInit("planning", ['plan', 'track', 'cost', 'transcript', 'coach']);
   if (typeof handleSharedPlan === "function") handleSharedPlan();
-  window.openPlanningStep = function (id) {
+  window.openPlanningStep = function (id, behavior) {
     var order = ['plan', 'track', 'cost', 'transcript', 'coach'];
     if (order.indexOf(id) < 0) return;
     order.forEach(function (oid) { setStepOpen(oid, false); });
@@ -1254,8 +1254,17 @@ render();
       if (typeof render === "function") render();
     }
     var el = document.getElementById("step-" + id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) el.scrollIntoView({ behavior: behavior || "smooth", block: "start" });
   };
+  function landOnPlanningHash(behavior) {
+    var raw = location.hash || "";
+    // #plan= 是分享链接，不是「选课」锚点
+    if (raw.indexOf("#plan=") === 0) return;
+    var id = raw.replace(/^#/, "").replace(/^sec-/, "");
+    if (id) openPlanningStep(id, behavior || "auto");
+  }
+  landOnPlanningHash("auto");
+  window.addEventListener("load", function () { landOnPlanningHash("auto"); });
   window.addEventListener("hashchange", function () {
     if ((location.hash || "").indexOf("#plan=") === 0) {
       if (typeof handleSharedPlan === "function") handleSharedPlan();
