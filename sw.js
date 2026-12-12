@@ -1,5 +1,5 @@
 /* TransferOS-China service worker — offline-first precache */
-const CACHE = "tog-v69";
+const CACHE = "tog-v70";
 const ASSETS = [
   "./",
   "./index.html", "./cc-vs-direct/", "./cc-vs-direct/index.html",
@@ -14,6 +14,8 @@ const ASSETS = [
   "./cc-cost/", "./cc-cost/index.html",
   "./tau/", "./tau/index.html",
   "./after-you-apply/", "./after-you-apply/index.html",
+  "./transfer-gpa/", "./transfer-gpa/index.html",
+  "./residency/", "./residency/index.html",
   "./tau-after-deadline/", "./tau-after-deadline/index.html",
   "./official-transcripts/", "./official-transcripts/index.html",
   "./transfer.html",
