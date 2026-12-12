@@ -13,24 +13,7 @@
 <link rel="stylesheet" href="../css/app.css?v=15">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#132625">
-<style>
-  .src-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
-  .src-table th, .src-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .src-table th { font-size: 13px; color: var(--muted); font-weight: 700; }
-  .src-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .src-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-  .eyebrow-row { flex-wrap: wrap; }
-  .page a { overflow-wrap: anywhere; }
-  @media (max-width: 640px) {
-    .display-title { font-size: clamp(30px, 8.2vw, 40px); }
-    .stat-band { grid-template-columns: 1fr; }
-    .stat-cell { border-left: none; border-top: 1px solid var(--line); padding: 12px 2px; }
-    .stat-cell:first-child { border-top: none; }
-    .src-table { font-size: 13px; }
-    .src-table .num { white-space: normal; }
-  }
-</style>
-<!-- GoatCounter page-view counter (cookie-free, no personal data). ?nocount=1 turns counting off in this browser. -->
+<style>.src-table {width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px;} .src-table th, .src-table td {padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;} .src-table th {font-size: 13px; color: var(--muted); font-weight: 700;} .src-table .num {font-variant-numeric: tabular-nums; white-space: nowrap;} .src-wrap {overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;} .eyebrow-row {flex-wrap: wrap;} .page a {overflow-wrap: anywhere;} @media (max-width: 640px) {.display-title {font-size: clamp(30px, 8.2vw, 40px);} .stat-band {grid-template-columns: 1fr;} .stat-cell {border-left: none; border-top: 1px solid var(--line); padding: 12px 2px;} .stat-cell:first-child {border-top: none;} .src-table {font-size: 13px;} .src-table .num {white-space: normal;}}</style>
 <script>(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}if(skip||l.hostname!=='zhuanuc.com')return;w.goatcounter={path:function(p){var allowed=["xhs","zhihu","wechat","baidu","bilibili","douyin","seo","seo-timeline","seo-plan-share"];var ref=null;try{ref=new URLSearchParams(q).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/zhuanuc"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </head>
 <body>
@@ -44,7 +27,7 @@
   <section class="v23-hero">
     <div class="eyebrow-row"><span class="eyebrow"><span class="eyebrow-dot"></span>加州社区大学 → 加州大学</span><span class="eyebrow-note">2026-12-02 · 官网原文</span></div>
     <h1 class="display-title">UC 转学申请提交后能改什么：<br><em>分三个渠道，不用重新申请。</em></h1>
-    <p class="lede">申请交完之后，成绩、课程、联系方式或想去的校区变了，走的渠道不一样。联系方式和考试成绩在申请系统里改；成绩和课程的更新走 TAU；校区还开放时可以加校区。这三件事都不需要重新提交一份申请。下面按官网原文逐项说清。</p>
+    <p class="lede">申请交完之后，联系方式和考试成绩在申请系统里改，成绩和课程走 TAU，校区还开放时可以加校区，都不用重新申请。下面按官网原文逐项说清。</p>
     <div class="cta-row">
       <a class="btn-lime" href="#facts">先看三个渠道 <span aria-hidden="true">↗</span></a>
       <a class="text-link-u" href="../tau/">TAU 清单和日期 <span aria-hidden="true">→</span></a>
@@ -64,6 +47,7 @@
     <p>2. 成绩和课程：通过 TAU（Transfer Academic Update）更新，不用重新申请。即使没有在读或计划中的课、原申请里的成绩也已经填全，仍然要登录申请、完成 TAU。</p>
     <p>3. 校区：校区还开放时，可以在申请里加校区。加校区和 TAU 是两个不同的操作，不要混为一谈。</p>
     <p>TAU 的开放日和优先截止见 <a href="../tau/">TAU 清单页</a>，申请季的全部日期见 <a href="../transfer-timeline/">申请时间线</a>。本页不重复日期表。</p>
+    <p>申请了伯克利的，还有校区门户 MAP@Berkeley，不属于上面三个渠道，见<a href="#berkeley-portal">下面伯克利那一段</a>。</p>
   </div>
 
   <div class="card" id="system">
@@ -79,11 +63,27 @@
     <p>TAU 要报哪些成绩、哪些计划中的课，开放日和优先截止是哪天，见 <a href="../tau/">TAU 清单页</a>；优先截止之后再改会怎样，见 <a href="../tau-after-deadline/">TAU 优先截止之后还能改吗</a>。</p>
   </div>
 
+
+  <div class="card" id="berkeley-portal">
+    <div class="section-title">申请了伯克利：还要登录校区门户 MAP@Berkeley</div>
+    <p>如果你申请了伯克利，除了上面的 UC 申请系统和 TAU，还要登录伯克利自己的申请门户 MAP@Berkeley。这与上面三个渠道不是同一件事。门户入口见伯克利招生办链接的 <a href="https://apply.berkeley.edu/status">MAP@Berkeley</a>。清单写：“Check your application’s progress online via the student application portal MAP@Berkeley.”<a href="https://admissions.berkeley.edu/apply-to-berkeley/transfer-students/transfer-applicant-checklist/">来源</a> · 查看日期 2026-12-07。</p>
+    <p>门户 1 月开通。清单写：1 月收到邮件，说明学校已收到申请，可登录学生门户。原文：“You will receive an email in January indicating we have received your application and that you may log in to the student portal.”申请 FAQ 写，提交 UC 申请后会收到设置 MAP@Berkeley 账户的邮件，转学生在 1 月前：“After you have submitted your UC application, you will receive an email from us with instructions on how to set up your MAP@Berkeley account (by December for first-year or by January for transfers).”<a href="https://admissions.berkeley.edu/application-faqs/">来源</a> · 查看日期 2026-12-07。</p>
+    <p>清单要求：两个网站的必填表格都在 1 月 31 日前填好。伯克利那份从 1 月起列在 MAP@Berkeley 的 "forms" 下并有邮件通知；UC 那份是 TAU，见本站 <a href="../tau/">TAU 清单页</a>。原文：“Complete two forms, one for UC Berkeley and one for the University of California. The form for UC Berkeley will be listed in your campus application portal (MAP@Berkeley) under "forms" starting in January. You'll receive an email notification.”<a href="https://admissions.berkeley.edu/apply-to-berkeley/transfer-students/transfer-applicant-checklist/">来源</a> · 查看日期 2026-12-07。</p>
+    <p>除文学院（L&amp;S）和计算、数据科学与社会学院（CDSS）以外，所列专业的转学申请人要填 ‘major prerequisite’（专业先修）表；申请这两个学院的人对照 ASSIST 和伯克利目录确认先修课。清单在这两个学院标题下写的是 “Complete the Transfer Academic Update form”。其他学院表格底部有联系方式。<a href="https://admissions.berkeley.edu/apply-to-berkeley/transfer-students/transfer-applicant-checklist/">来源</a> · 查看日期 2026-12-07。</p>
+    <p>日期页单列 “UC Berkeley mandatory forms deadline / January 31”。<a href="https://admissions.berkeley.edu/apply-to-berkeley/dates-deadlines/">来源</a> · 查看日期 2026-12-07。</p>
+    <p>清单还写：请在 1 月 31 日前在这两个网站填好这些必填表格。TAU 在 1 月 31 日之后仍可提交，但官网写不确保还会被审核；门户里的表格在 1 月 31 日之后再改，同样不确保还会被审核。未完成这些必填表格，申请将不会被审核。原文：“Please be sure to fill out these mandatory forms on each of these sites by January 31. The Transfer Academic Update can be submitted after January 31, but is not guaranteed to be reviewed. We cannot guarantee that changes to the forms on the portal after January 31 will be reviewed. Failure to complete these mandatory forms will result in your application not being reviewed.”这是「不填就不审」，不是录取承诺。<a href="https://admissions.berkeley.edu/apply-to-berkeley/transfer-students/transfer-applicant-checklist/">来源</a> · 查看日期 2026-12-07。</p>
+    <p>如果门户或招生办明确向你要材料，按对方要求提交；没有被要求，不要自行寄送。申请 FAQ 写：“Please do not send documents or other information to UC Berkeley unless requested. If we need more information from an applicant, we will contact you.”<a href="https://admissions.berkeley.edu/application-faqs/">来源</a> · 查看日期 2026-12-07。正式成绩单是录取后的事，见 <a href="../official-transcripts/">「TAU 不是正式成绩单」页</a>。</p>
+  </div>
+
   <div class="card">
     <div class="section-title">来源（2026-12-02 打开原文核对）</div>
     <ul>
       <li><a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/after-you-apply/">UC 招生「申请之后」页</a>：提交后可在申请系统查看和更新电话、邮箱、邮寄地址和考试成绩；校区还开放时可以加校区；活动、奖项、志愿工作或就业方面的小变动不太可能影响录取决定。</li>
       <li><a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/after-you-apply/transfer-academic-update.html">TAU 专页</a>：成绩和课程更新走 TAU，不用重新申请；没有在读或计划中的课、成绩已填全也要完成 TAU；加课、退课、未拿到 C 或更好、又注册一所学院，用 TAU 更新。</li>
+      <li><a href="https://admissions.berkeley.edu/apply-to-berkeley/transfer-students/transfer-applicant-checklist/">伯克利转学申请人清单</a>（2026-12-07 打开）：1 月门户邮件、必填表格与 1 月 31 日期限、major prerequisite 表、未完成则不审核。</li>
+      <li><a href="https://admissions.berkeley.edu/application-faqs/">伯克利申请 FAQ</a>（2026-12-07 打开）：转学生 1 月前收到门户账户邮件；未被要求不要寄材料。</li>
+      <li><a href="https://admissions.berkeley.edu/apply-to-berkeley/dates-deadlines/">伯克利日期页</a>（2026-12-07 打开）：mandatory forms deadline 为 January 31。</li>
+      <li><a href="https://apply.berkeley.edu/status">MAP@Berkeley 门户入口</a>（2026-12-07 打开）。</li>
     </ul>
   </div>
 
@@ -91,6 +91,7 @@
     <div class="section-title">接下来可以做什么</div>
     <p><a href="../tau/">TAU 清单：开放日、优先截止、要报的成绩和课程 →</a></p>
     <p><a href="../tau-after-deadline/">TAU 优先截止之后还能改吗：春季成绩怎么算 →</a></p>
+    <p><a href="#berkeley-portal">申请了伯克利：1 月登录 MAP@Berkeley，1 月 31 日前填必填表格 →</a></p>
     <p><a href="../official-transcripts/">TAU 不是正式成绩单：录取后还要寄正式成绩单 →</a></p>
     <p><a href="../transfer-timeline/">申请时间线：TAG、网申、TAU、录取、SIR 每一步哪天做 →</a></p>
   </div>
@@ -110,7 +111,7 @@
 
   <div class="disclaimer">
     本页只整理公开发布的政策，不构成留学中介服务，不承诺任何录取结果。<br>
-    数据口径：2026-12-02 打开的 UC 招生「申请之后」页和 TAU 专页。政策会调整，请以 UC 官网为准。
+    数据口径：2026-12-02 打开的 UC 招生「申请之后」页和 TAU 专页；伯克利一段按 2026-12-07 打开的伯克利转学申请人清单、申请 FAQ、日期页和 MAP@Berkeley 入口。政策会调整，请以 UC 与伯克利官网为准。
   </div>
   <div class="foot-contact">邮箱咨询：<a href="mailto:info@zhuanuc.com">info@zhuanuc.com</a> · 也可以在首页点右下角 💬 直接问</div>
 </div>
