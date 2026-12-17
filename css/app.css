@@ -391,3 +391,7 @@ input[type="number"], select { font-size: 15px; }
 table.cmp { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
 table.cmp th, table.cmp td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
 table.cmp th { font-weight: 700; color: var(--brand1); }
+
+/* Homepage TAU note: outline button, so the hero keeps the one primary button */
+.btn-outline-ink { display: inline-block; background: transparent; color: #132625; font-weight: 800; font-size: 16px; padding: 11px 20px; border-radius: 999px; border: 2px solid #132625; text-decoration: none; }
+.btn-outline-ink:active { transform: scale(.97); }
