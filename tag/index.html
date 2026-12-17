@@ -17,10 +17,10 @@
   .src-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
   .src-table th, .src-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   .src-table th { font-size: 13px; color: var(--muted); font-weight: 700; }
-  .src-table .gpa { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* GPA cells hold long multi-college text; nowrap made the table ~2300px wide and the desktop page scroll sideways. */
+  .src-table .gpa { font-weight: 700; font-variant-numeric: tabular-nums; white-space: normal; }
   @media (max-width: 640px) {
     .src-table { font-size: 13px; }
-    .src-table .gpa { white-space: normal; }
   }
 </style>
 <!-- GoatCounter page-view counter (cookie-free, no personal data). ?nocount=1 turns counting off in this browser. -->
