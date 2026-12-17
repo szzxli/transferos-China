@@ -325,12 +325,12 @@
       <tr><td>已完成学季</td><td id="doneQ">0 / 0</td></tr>
       <tr><td>已完成学分</td><td id="doneUnits">0 / 0</td></tr>
       <tr><td>平均 GPA（已完成学季）</td><td id="avgGpa">—</td></tr>
-      <tr><td id="tagLabel">TAG（保录计划）</td><td id="tagDist">—</td></tr>
+      <tr><td id="tagLabel">TAG（转学录取保障协议）</td><td id="tagDist">—</td></tr>
       <tr><td>总体进度</td><td id="allPct">0%</td></tr>
     </table>
     <div class="hint">GPA 按学季手动填写（0–4.0）；"已完成"的学季才计入平均 GPA。和成绩线的差距只按这些手动记录估算，正式核算以转学申请时学校计算为准。部分专业另有专业课 GPA，这里只提示、不计算。</div>
     <div class="hint" id="tagDetail"></div>
-    <p class="hint" id="tagFine">各校 TAG（保录计划）的成绩线和排除专业每年会变，以官网为准。矩阵标注 Accurate as of June 9, 2026。<a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/uc-transfer-programs/transfer-admission-guarantee-tag.html" target="_blank" rel="noopener">UC 官网 TAG 说明</a> · <a href="https://admission.universityofcalifornia.edu/_assets/files/transfer-requirements/updated_202728-tag-matrix_ada.pdf" target="_blank" rel="noopener">2027-28 TAG 矩阵（PDF）</a> · <a href="https://admissions.uci.edu/apply/transfer-students/guaranteed-admissions.php" target="_blank" rel="noopener">UCI 官网 TAG 页</a></p>
+    <p class="hint" id="tagFine">各校 TAG（转学录取保障协议）的成绩线和排除专业每年会变，以官网为准。矩阵标注 Accurate as of June 9, 2026。<a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/uc-transfer-programs/transfer-admission-guarantee-tag.html" target="_blank" rel="noopener">UC 官网 TAG 说明</a> · <a href="https://admission.universityofcalifornia.edu/_assets/files/transfer-requirements/updated_202728-tag-matrix_ada.pdf" target="_blank" rel="noopener">2027-28 TAG 矩阵（PDF）</a> · <a href="https://admissions.uci.edu/apply/transfer-students/guaranteed-admissions.php" target="_blank" rel="noopener">UCI 官网 TAG 页</a></p>
     <div id="missedSlot"></div>
     <div class="btn-row"><button class="btn" id="sumGenBtn" type="button">📋 生成学期小结（可转发给家人）</button><button class="btn ghost" id="sharePlanBtn" type="button">🔗 复制规划链接</button></div>
     <div class="hint">规划链接只包含目标 UC、专业、转学节奏和每季课程，不包含 GPA。规划是自我记录的辅助工具，正式要求以 UC / ASSIST 官网为准。</div>
@@ -341,7 +341,7 @@
   <div class="card">
     <div class="section-title">🗓️ 关键节点（通用）</div>
     <table class="nums">
-      <tr><td>保录计划（TAG）申请</td><td>每年 9 月</td></tr>
+      <tr><td>TAG（转学录取保障协议）申请</td><td>每年 9 月</td></tr>
       <tr><td>加州大学转学申请</td><td>每年 11 月 1–30 日</td></tr>
       <tr><td>加退课截止</td><td>开学后约 2 周（以学校校历为准）</td></tr>
       <tr><td>期中查成绩</td><td>开学约第 5–6 周，决定是否退课</td></tr>
@@ -992,7 +992,7 @@ document.getElementById("aiBtn").addEventListener("click", function () {
 });
 
 </script>
-<script src="js/tag-line.js?v=1"></script>
+<script src="js/tag-line.js?v=2"></script>
 <script src="js/plan-share.js?v=1"></script>
 <script>
 
@@ -1162,7 +1162,7 @@ function genSummary() {
   var lines = [];
   lines.push("【学期小结】" + (c.major ? c.major + " · 目标 " + c.uc : ""));
   lines.push("进度：已完成 " + c.done + "/" + c.n + " 个学季，" + c.doneU + "/" + c.totU + " 学分（" + c.pct + "%）。");
-  lines.push(c.tagSummary || "成绩：这里还不能对照 TAG（保录计划）成绩线。以官网为准。");
+  lines.push(c.tagSummary || "成绩：这里还不能对照 TAG（转学录取保障协议）成绩线。以官网为准。");
   if (c.missed.length) lines.push("注意：第 " + c.missed.join("、") + " 季还没对账，可能漏修课程，需要确认。");
   lines.push("下一步：按规划修下一学季的课，成绩出来后回来更新这一页。");
   lines.push("（本小结由 TransferOS-China 学期陪伴自助版生成，数据为手动记录，仅供参考。）");

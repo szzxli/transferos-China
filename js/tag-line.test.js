@@ -60,12 +60,12 @@ function isOut(tag) {
 
 var ucla = view("UCLA", "Psychology B.A", "2yr", 3.9);
 isOut(ucla);
-must(ucla.value.indexOf("该校不参与 TAG（保录计划）") >= 0, ucla.value);
+must(ucla.value.indexOf("该校不参与 TAG（转学录取保障协议）") >= 0, ucla.value);
 must(ucla.value.indexOf("3.4") === -1, ucla.value);
 
 var ucb = view("UC Berkeley", "Economics B.A", "1yr", 3.2);
 isOut(ucb);
-must(ucb.value.indexOf("该校不参与 TAG（保录计划）") >= 0, ucb.value);
+must(ucb.value.indexOf("该校不参与 TAG（转学录取保障协议）") >= 0, ucb.value);
 
 var ucsd = view("UC San Diego", "Biology General Biology B.S", "2yr", 3.6);
 isOut(ucsd);
@@ -90,7 +90,7 @@ must(sc.detail.indexOf("专业课 GPA") >= 0, sc.detail);
 
 var psy2 = view("UC Irvine", "Psychology B.S", "2yr", 3.9);
 isOut(psy2);
-must(psy2.value.indexOf("2028 秋不能走 UCI TAG（保录计划）") >= 0, psy2.value);
+must(psy2.value.indexOf("2028 秋不能走 UCI TAG（转学录取保障协议）") >= 0, psy2.value);
 must(psy2.summary.indexOf("2028 秋不能走") >= 0, psy2.summary);
 
 var psy1 = view("UC Irvine", "Psychology B.A", "1yr", 3.5);
