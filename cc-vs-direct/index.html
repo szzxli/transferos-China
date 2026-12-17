@@ -18,7 +18,7 @@
 </head>
 <body>
 <!-- ?ref 由 ../js/app.js 按全站现有机制存入 localStorage（tog_ref，首次触达为准）。本页来源 ref：xhs-tongyizhangwenping。 -->
-<!-- 本页只引用 ../js/app.js；chat.js 与 js/i18n.js 内部的 data/ 相对路径在子目录下会 404，故不引用；语言切换与客服浮窗见首页。 -->
+<!-- 本页只引用 ../js/app.js；chat.js 不在本页引用；js/i18n.js 的词典路径已按站点根目录解析，本页引用它提供简/繁切换。 -->
 <div class="topbar"><div class="topbar-in">
   <div class="brand"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 27 20 11l9 16M15 21h10"/></svg></span>TransferOS-China</div>
   <div class="sub">加州社区大学 → 加州大学 · 转UC</div>
@@ -142,6 +142,7 @@
   <a href="../transfer.html" data-page="transfer"><span class="ico">🎓</span>转学指南</a>
 </nav>
 <script src="../js/app.js?v=12"></script>
+<script src="../js/i18n.js?v=3"></script>
 <script>togNavActive("");</script>
 </body>
 </html>
