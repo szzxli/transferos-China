@@ -1,5 +1,11 @@
 /* TransferOS-China i18n: zh-CN / zh-TW / en — 纯前端，零后端 */
 "use strict";
+/* Site root, resolved from this script's own URL, so pages in subfolders (e.g. /tag/) load data/i18n/*.js correctly. */
+var I18N_ROOT = (function () {
+  var s = document.currentScript;
+  try { return s && s.src ? new URL("../", s.src).href : ""; } catch (e) { return ""; }
+})();
+
 var I18N = {
   lang: "zh-CN",
   dict: null,
@@ -38,7 +44,7 @@ I18N.loadDict = function (lang, cb) {
   var self = this;
   if (this.dict && this._loadedLang === lang) return cb();
   var s = document.createElement("script");
-  s.src = "data/i18n/" + lang + ".js";
+  s.src = I18N_ROOT + "data/i18n/" + lang + ".js";
   s.onload = function () {
     self.dict = (lang === "en") ? (window.I18N_EN || {}) : (window.I18N_TW || {});
     self.patterns = (window.I18N_PATTERNS && window.I18N_PATTERNS[lang]) || self.PATTERNS[lang] || [];
